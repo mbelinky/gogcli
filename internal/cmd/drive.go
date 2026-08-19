@@ -55,34 +55,35 @@ const (
 )
 
 type DriveCmd struct {
-	Ls          DriveLsCmd          `cmd:"" name:"ls" help:"List files in a folder (default: root)"`
-	Search      DriveSearchCmd      `cmd:"" name:"search" help:"Full-text search across Drive"`
-	Tree        DriveTreeCmd        `cmd:"" name:"tree" help:"Print a read-only folder tree"`
-	Du          DriveDuCmd          `cmd:"" name:"du" help:"Summarize Drive folder sizes"`
-	Inventory   DriveInventoryCmd   `cmd:"" name:"inventory" help:"Export a read-only Drive inventory"`
-	Get         DriveGetCmd         `cmd:"" name:"get" help:"Get file metadata"`
-	Download    DriveDownloadCmd    `cmd:"" name:"download" help:"Download a file (exports Google Docs formats)"`
-	Copy        DriveCopyCmd        `cmd:"" name:"copy" help:"Copy a file"`
-	Upload      DriveUploadCmd      `cmd:"" name:"upload" help:"Upload a file"`
-	Sync        DriveSyncCmd        `cmd:"" name:"sync" help:"Reconcile local files with Drive"`
-	Mkdir       DriveMkdirCmd       `cmd:"" name:"mkdir" help:"Create a folder"`
-	Delete      DriveDeleteCmd      `cmd:"" name:"delete" help:"Move a file to trash (use --permanent to delete forever)" aliases:"rm,del"`
-	Move        DriveMoveCmd        `cmd:"" name:"move" help:"Move a file to a different folder"`
-	Rename      DriveRenameCmd      `cmd:"" name:"rename" help:"Rename a file or folder"`
-	Shortcut    DriveShortcutCmd    `cmd:"" name:"shortcut" aliases:"shortcuts" help:"Manage shortcuts to Drive files and folders"`
-	Share       DriveShareCmd       `cmd:"" name:"share" help:"Share a file or folder"`
-	Unshare     DriveUnshareCmd     `cmd:"" name:"unshare" help:"Remove a permission from a file"`
-	Permissions DrivePermissionsCmd `cmd:"" name:"permissions" help:"List permissions on a file"`
-	Audit       DriveAuditCmd       `cmd:"" name:"audit" help:"Audit Drive sharing without mutation"`
-	Bulk        DriveBulkCmd        `cmd:"" name:"bulk" help:"Bulk Drive permission operations"`
-	Labels      DriveLabelsCmd      `cmd:"" name:"labels" aliases:"label" help:"Read and modify Drive labels"`
-	URL         DriveURLCmd         `cmd:"" name:"url" help:"Print web URLs for files"`
-	Comments    DriveCommentsCmd    `cmd:"" name:"comments" help:"Manage comments on files"`
-	Drives      DriveDrivesCmd      `cmd:"" name:"drives" help:"List shared drives (Team Drives)"`
-	Revisions   DriveRevisionsCmd   `cmd:"" name:"revisions" aliases:"revision" help:"List and inspect file revisions"`
-	Changes     DriveChangesCmd     `cmd:"" name:"changes" help:"Track Drive changes for sync and automation"`
-	Activity    DriveActivityCmd    `cmd:"" name:"activity" help:"Query Drive Activity audit events"`
-	Raw         DriveRawCmd         `cmd:"" name:"raw" help:"Dump raw Google Drive API response as JSON (Files.Get; lossless; for scripting and LLM consumption)"`
+	Ls              DriveLsCmd              `cmd:"" name:"ls" help:"List files in a folder (default: root)"`
+	Search          DriveSearchCmd          `cmd:"" name:"search" help:"Full-text search across Drive"`
+	Tree            DriveTreeCmd            `cmd:"" name:"tree" help:"Print a read-only folder tree"`
+	Du              DriveDuCmd              `cmd:"" name:"du" help:"Summarize Drive folder sizes"`
+	Inventory       DriveInventoryCmd       `cmd:"" name:"inventory" help:"Export a read-only Drive inventory"`
+	Get             DriveGetCmd             `cmd:"" name:"get" help:"Get file metadata"`
+	Download        DriveDownloadCmd        `cmd:"" name:"download" help:"Download a file (exports Google Docs formats)"`
+	Copy            DriveCopyCmd            `cmd:"" name:"copy" help:"Copy a file"`
+	Upload          DriveUploadCmd          `cmd:"" name:"upload" help:"Upload a file"`
+	Sync            DriveSyncCmd            `cmd:"" name:"sync" help:"Reconcile local files with Drive"`
+	Mkdir           DriveMkdirCmd           `cmd:"" name:"mkdir" help:"Create a folder"`
+	Delete          DriveDeleteCmd          `cmd:"" name:"delete" help:"Move a file to trash (use --permanent to delete forever)" aliases:"rm,del"`
+	Move            DriveMoveCmd            `cmd:"" name:"move" help:"Move a file to a different folder"`
+	Rename          DriveRenameCmd          `cmd:"" name:"rename" help:"Rename a file or folder"`
+	Shortcut        DriveShortcutCmd        `cmd:"" name:"shortcut" aliases:"shortcuts" help:"Manage shortcuts to Drive files and folders"`
+	Share           DriveShareCmd           `cmd:"" name:"share" help:"Share a file or folder"`
+	Unshare         DriveUnshareCmd         `cmd:"" name:"unshare" help:"Remove a permission from a file"`
+	Permissions     DrivePermissionsCmd     `cmd:"" name:"permissions" help:"List permissions on a file"`
+	AccessProposals DriveAccessProposalsCmd `cmd:"" name:"access-proposals" help:"List and resolve pending access requests"`
+	Audit           DriveAuditCmd           `cmd:"" name:"audit" help:"Audit Drive sharing without mutation"`
+	Bulk            DriveBulkCmd            `cmd:"" name:"bulk" help:"Bulk Drive permission operations"`
+	Labels          DriveLabelsCmd          `cmd:"" name:"labels" aliases:"label" help:"Read and modify Drive labels"`
+	URL             DriveURLCmd             `cmd:"" name:"url" help:"Print web URLs for files"`
+	Comments        DriveCommentsCmd        `cmd:"" name:"comments" help:"Manage comments on files"`
+	Drives          DriveDrivesCmd          `cmd:"" name:"drives" help:"List shared drives (Team Drives)"`
+	Revisions       DriveRevisionsCmd       `cmd:"" name:"revisions" aliases:"revision" help:"List and inspect file revisions"`
+	Changes         DriveChangesCmd         `cmd:"" name:"changes" help:"Track Drive changes for sync and automation"`
+	Activity        DriveActivityCmd        `cmd:"" name:"activity" help:"Query Drive Activity audit events"`
+	Raw             DriveRawCmd             `cmd:"" name:"raw" help:"Dump raw Google Drive API response as JSON (Files.Get; lossless; for scripting and LLM consumption)"`
 }
 
 type DriveLsCmd struct {

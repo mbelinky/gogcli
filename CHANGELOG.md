@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Drive: add first-class listing and guarded accept-or-deny resolution of pending file access requests, and expose inherited permission details in JSON permission listings.
 - Security: bound `gmail watch serve` and the local OAuth callback HTTP servers with read, idle, and header-size limits so a slow or oversized request cannot stall the listener.
 
 ## v0.37.0 - 2026-08-14

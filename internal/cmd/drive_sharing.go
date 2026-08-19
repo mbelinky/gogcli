@@ -308,7 +308,7 @@ func (c *DrivePermissionsCmd) Run(ctx context.Context, flags *RootFlags) error {
 
 	call := svc.Permissions.List(fileID).
 		SupportsAllDrives(true).
-		Fields("nextPageToken, permissions(id, type, role, emailAddress, domain)").
+		Fields("nextPageToken, permissions(id, type, role, emailAddress, domain, permissionDetails(inherited, inheritedFrom, permissionType, role))").
 		Context(ctx)
 	if c.Max > 0 {
 		call = call.PageSize(c.Max)
